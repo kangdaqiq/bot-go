@@ -20,6 +20,7 @@ type Siswa struct {
 	NoWa          string     `gorm:"column:no_wa"`
 	WaOrtu        string     `gorm:"column:wa_ortu"`
 	TglLahir      string     `gorm:"column:tgl_lahir"`
+	Alamat        string     `gorm:"column:alamat"`
 	KelasID       uint       `gorm:"column:kelas_id"`
 	SchoolID      uint       `gorm:"column:school_id"`
 	NamaKelas     string     `gorm:"column:nama_kelas"`
@@ -636,7 +637,7 @@ func QuickCheckout(studentID uint, teacherName, schoolID string) CheckoutResult 
 func SearchStudentContact(searchTerm, schoolID string) ([]Siswa, error) {
 	var students []Siswa
 	result := config.DB.Table("siswa s").
-		Select("s.id, s.nama, s.nis, s.no_wa, s.wa_ortu, s.tgl_lahir, k.nama_kelas").
+		Select("s.id, s.nama, s.nis, s.no_wa, s.wa_ortu, s.tgl_lahir, s.alamat, k.nama_kelas").
 		Joins("LEFT JOIN kelas k ON s.kelas_id = k.id").
 		Where("(s.nama LIKE ? OR s.nis LIKE ?) AND s.school_id = ?", "%"+searchTerm+"%", "%"+searchTerm+"%", schoolID).
 		Order("s.nama").
